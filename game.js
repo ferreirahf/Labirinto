@@ -7,7 +7,7 @@ data.difficulty??=0
 const levelTime=(n,d=data.difficulty)=>(12+n-1)*(5-d)
 const beast=document.createElement('img')
 beast.src='beast.webp'
-const releaseVersion='1.7.0'
+const releaseVersion='1.7.1'
 const credits='Labirinto · v'+releaseVersion+' · Helder Ferreira'
 const roster=['Monstro verde','Espírito da floresta','Sentinela de alarme','Palhaço diabólico','Máscara de bronze','Demónio de lava','Rato dos esgotos','Mineiro perdido','Caçador de prémios','Corvo encapuzado','Gato feroz','Iéti das cavernas','Morcego violeta','Boneca de corda','Lagarto espinhoso','Rainha das aranhas','Lobisomem']
 if(!Number.isInteger(data.chaser)||!roster[data.chaser])data.chaser=0
@@ -770,14 +770,14 @@ if('serviceWorker' in navigator){
 }
 async function checkOffline(){
  try{
- const cache=await caches.open('lab-1.7.0')
+ const cache=await caches.open('lab-1.7.1')
  const list=await cache.keys()
  if(list.length===17&&navigator.serviceWorker.controller){
- version.textContent='v1.7.0 · Disponível offline'
+ version.textContent='v1.7.1 · Disponível offline'
  return
  }
  }catch{}
- version.textContent='v1.7.0 · Sem cópia offline'
+ version.textContent='v1.7.1 · Sem cópia offline'
 }
 if('serviceWorker' in navigator){
  navigator.serviceWorker.ready.then(checkOffline)
